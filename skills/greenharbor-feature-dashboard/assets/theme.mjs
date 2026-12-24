@@ -1,4 +1,4 @@
-// Look and behaviour of the feature dashboard only. page.mjs stays identical to project-guide's copy.
+// Look and behaviour of the feature dashboard only. page.mjs stays identical to greenharbor-project-guide's copy.
 import { createHash } from 'node:crypto';
 import { esc } from './page.mjs';
 

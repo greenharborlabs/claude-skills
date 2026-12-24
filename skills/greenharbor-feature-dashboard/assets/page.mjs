@@ -1,4 +1,4 @@
-// Shared page builder. feature-dashboard and project-guide each carry an identical copy, so either can be removed alone.
+// Shared page builder. greenharbor-feature-dashboard and greenharbor-project-guide each carry an identical copy, so either can be removed alone.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
@@ -139,14 +139,15 @@ $$('.scroll').forEach(s=>{const a=s.querySelector('.node.active rect');if(a)s.sc
 let shut=[];addEventListener('beforeprint',()=>{shut=$$('details:not([open])');shut.forEach(d=>d.open=true)});addEventListener('afterprint',()=>shut.forEach(d=>d.open=false));
 `;
 
-export function page({ title, body, script }) {
+export function page({ title, body, script, css = '' }) {
+  const style = CSS + css;
   const js = `(()=>{'use strict';${COMMON_JS}${script}\nif(location.hash)reveal();})();`;
   const h = s => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${h(js)}; style-src ${h(CSS)}; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${h(js)}; style-src ${h(style)}; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>${esc(title)}</title><style>${CSS}</style></head>
+<title>${esc(title)}</title><style>${style}</style></head>
 <body><div class="wrap">${body}</div><script>${js}</script></body></html>
 `;
 }
