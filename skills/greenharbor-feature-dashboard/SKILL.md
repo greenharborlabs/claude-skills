@@ -1,6 +1,6 @@
 ---
 name: greenharbor-feature-dashboard
-description: Build a read-only, offline HTML dashboard for one feature from its Spec Kit tasks and spec and its Keel record. Use when the user asks to see, visualise or share a feature's plan, progress, blockers or review history. Not for explaining how a project works (use project-guide).
+description: Build a read-only, offline HTML dashboard for one feature from its Spec Kit tasks and spec and its Keel record. Use when the user asks to see, visualise or share a feature's plan, progress, blockers or review history. Not for explaining how a project works (use greenharbor-project-guide).
 allowed-tools:
   - Read
   - Grep
